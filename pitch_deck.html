@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VitalWatch – Pitch Deck</title>
+  <style>
+    @page {
+      size: A3 landscape;
+      margin: 12mm 14mm;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11.5px;
+      color: #1a1a1a;
+      background: #e8eaf0;
+    }
+
+    /* ── Page shell ─────────────────────────────────────────── */
+    .page {
+      width: 1492px;
+      height: 1040px;
+      overflow: hidden;
+      margin: 20px auto;
+      padding: 26px 42px 22px;
+      border: 1px solid #ccc;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.13);
+      background: #fff;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    .main-title {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    /* ── Two-column layout ──────────────────────────────────── */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      height: calc(100% - 46px);
+    }
+
+    /* ── Section headings ───────────────────────────────────── */
+    h2 {
+      color: #1155cc;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+      margin-top: 12px;
+    }
+    h2:first-child { margin-top: 0; }
+
+    p, li { line-height: 1.55; color: #333; font-size: 11.5px; }
+    ul { padding-left: 15px; }
+    ul li { margin-bottom: 2px; }
+
+    /* ── Architecture image placeholder ─────────────────────── */
+    .arch-img-wrap {
+      margin: 6px 0 4px;
+      border: 1.5px dashed #aac4ee;
+      border-radius: 6px;
+      background: #f8f9ff;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .arch-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .arch-img-wrap .arch-placeholder {
+      color: #7a93c0;
+      font-size: 11px;
+      font-style: italic;
+    }
+
+    /* ── Parameter table ─────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+    }
+    thead th {
+      background: #1155cc;
+      color: #fff;
+      padding: 4px 7px;
+      font-size: 11px;
+      text-align: left;
+    }
+    tbody tr:nth-child(even) { background: #f0f4ff; }
+    tbody td {
+      padding: 3px 7px;
+      border-bottom: 1px solid #dce3f0;
+      font-size: 11px;
+      vertical-align: top;
+    }
+    .risk-normal   { color: #188038; font-weight: 700; }
+    .risk-low      { color: #e37400; font-weight: 700; }
+    .risk-high     { color: #cc0000; font-weight: 700; }
+    .risk-critical { color: #6a0dad; font-weight: 700; }
+
+    /* ── Presented By ────────────────────────────────────────── */
+    .presented-by {
+      margin-top: 10px;
+      border-top: 1px solid #ccc;
+      padding-top: 8px;
+    }
+    .presented-by h2 { margin-top: 0; }
+    .pb-grid {
+      display: grid;
+      grid-template-columns: auto 1fr auto 1fr;
+      row-gap: 2px;
+      column-gap: 10px;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+    .pb-label { font-weight: 700; white-space: nowrap; }
+
+    /* ── Snapshot placeholder ────────────────────────────────── */
+    .snapshot-area {
+      background: #f8f9ff;
+      border: 1.5px dashed #aac4ee;
+      border-radius: 6px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7a93c0;
+      font-size: 11px;
+      font-style: italic;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .snapshot-area img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* ── Label pairs (Framework / Hardware) ─────────────────── */
+    .label-row { margin-bottom: 3px; font-size: 11.5px; }
+    .label-row strong { font-weight: 700; color: #111; }
+
+    @media print {
+      body { background: #fff; }
+      .page {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ TITLE ══════════════════════════════════════════════════ -->
+  <div class="main-title">VitalWatch — Real-Time ICU Patient Vitals Monitoring System</div>
+
+  <!-- ══ TWO-COLUMN BODY ═════════════════════════════════════════ -->
+  <div class="columns">
+
+    <!-- ╔══ LEFT COLUMN ══╗ -->
+    <div>
+
+      <!-- ABSTRACT -->
+      <h2>Abstract:</h2>
+      <p>
+        In critical care environments, delayed detection of patient deterioration is a leading
+        cause of preventable deaths. VitalWatch is a full-stack, IoT-enabled real-time monitoring
+        platform that continuously streams physiological data from bedside sensors, computes the
+        clinically validated <strong>National Early Warning Score 2 (NEWS2)</strong>, and
+        automatically dispatches <strong>Email and WhatsApp alerts</strong> to the responsible
+        doctor and patient attendant whenever risk exceeds a safe threshold. Clinicians gain a
+        live multi-ward dashboard, historical vitals charts, and a structured alerts feed —
+        enabling faster, data-driven interventions.
+      </p>
+
+      <!-- ARCHITECTURE DIAGRAM -->
+      <h2>Architecture Diagram:</h2>
+      <div class="arch-img-wrap">
+        <!-- Replace src with your architecture image path, e.g. src="architecture.png" -->
+        <span class="arch-placeholder">[ Place architecture_diagram.png here ]</span>
+      </div>
+
+      <!-- FRAMEWORK / HARDWARE -->
+      <div style="margin-top:14px;">
+        <div class="label-row"><strong>Framework :</strong> FastAPI (Python), React 19 + TypeScript, Vite, TanStack Query, Recharts, Tailwind CSS 4</div>
+        <div class="label-row"><strong>Backend :</strong> SQLAlchemy ORM, Pydantic v2, PyMySQL, python-dotenv</div>
+        <div class="label-row"><strong>Notifications :</strong> Gmail SMTP/SSL, Twilio WhatsApp Business API</div>
+        <div class="label-row"><strong>Hardware / IoT :</strong> Any HTTP-capable sensor (Python simulator included) — sends Pulse, SpO₂, Temperature</div>
+      </div>
+
+      <!-- UNIQUE SELLING POINTS -->
+      <h2>Unique Selling Points:</h2>
+      <ul>
+        <li>Automated <strong>NEWS2 risk scoring</strong> on every vital reading — no manual calculation</li>
+        <li>Dual-channel alerts: <strong>WhatsApp + Email</strong> reach doctors and family instantly</li>
+        <li>Smart deduplication — alerts fire <em>once</em>; auto-cleared on patient recovery</li>
+        <li>Three raw sensors extrapolated into <strong>six clinical parameters</strong> server-side</li>
+        <li>Full vitals history with <strong>date-range filtering and CSV export</strong></li>
+        <li>Multi-ward overview with per-ward risk colour coding</li>
+        <li>Manual <strong>AVPU consciousness override</strong> from the dashboard</li>
+        <li>Open-source stack — deployable on any cloud or on-premise infrastructure</li>
+      </ul>
+
+      <!-- MARKET OPPORTUNITY -->
+      <h2>Market Opportunity:</h2>
+      <p>
+        <strong>ICU Demand Growth:</strong> The global patient monitoring market is projected to
+        exceed <strong>USD 46 billion by 2030</strong>, driven by rising ICU admissions, aging
+        populations, and post-pandemic investment in critical care infrastructure.
+      </p>
+      <p style="margin-top:5px;">
+        <strong>Alert Fatigue Crisis:</strong> Studies show over <strong>99% of monitor alarms
+        in ICUs are false positives</strong>. VitalWatch's clinically validated NEWS2 threshold
+        dramatically reduces noise while ensuring genuine deterioration is never missed.
+      </p>
+      <p style="margin-top:5px;">
+        <strong>Remote &amp; Home Care:</strong> There is accelerating adoption of remote patient
+        monitoring for post-surgical, cardiac, and elderly home-care patients — a segment
+        VitalWatch's IoT-agnostic design is purpose-built to serve.
+      </p>
+
+    </div><!-- end left col -->
+
+    <!-- ╔══ RIGHT COLUMN ══╗ -->
+    <div>
+
+      <!-- SNAPSHOTS -->
+      <h2>Snapshots:</h2>
+      <div class="snapshot-area">[ Dashboard Screenshot ]</div>
+      <div class="snapshot-area">[ Alerts Feed Screenshot ]</div>
+
+      <!-- BENEFITS -->
+      <h2>Benefits:</h2>
+      <ul>
+        <li>Reduces preventable ICU deterioration through early automated detection</li>
+        <li>Eliminates communication lag — clinicians alerted in seconds via phone</li>
+        <li>Provides full audit trail of vitals and alerts for clinical review</li>
+        <li>Scales from a single ward to an entire hospital with no infrastructure changes</li>
+        <li>Reduces nursing workload through automated monitoring &amp; scoring</li>
+        <li>Family / attender notified simultaneously — improves patient trust</li>
+      </ul>
+
+      <!-- PARAMETER RANGE TABLE -->
+      <h2>Parameter Range &amp; NEWS2 Thresholds:</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Normal</th>
+            <th>Concern</th>
+            <th>Critical</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Heart Rate (bpm)</td>
+            <td class="risk-normal">51 – 90</td>
+            <td class="risk-low">91 – 130</td>
+            <td class="risk-critical">≤ 40 or ≥ 131</td>
+          </tr>
+          <tr>
+            <td>SpO₂ (%)</td>
+            <td class="risk-normal">≥ 96</td>
+            <td class="risk-low">94 – 95</td>
+            <td class="risk-critical">≤ 91</td>
+          </tr>
+          <tr>
+            <td>Systolic BP (mmHg)</td>
+            <td class="risk-normal">111 – 219</td>
+            <td class="risk-low">101 – 110</td>
+            <td class="risk-critical">≤ 90 or ≥ 220</td>
+          </tr>
+          <tr>
+            <td>Respiratory Rate (/min)</td>
+            <td class="risk-normal">12 – 20</td>
+            <td class="risk-low">21 – 24</td>
+            <td class="risk-critical">≤ 8 or ≥ 25</td>
+          </tr>
+          <tr>
+            <td>Temperature (°C)</td>
+            <td class="risk-normal">36.1 – 38.0</td>
+            <td class="risk-low">35.1 – 36.0</td>
+            <td class="risk-critical">≤ 35.0 or ≥ 39.1</td>
+          </tr>
+          <tr>
+            <td>AVPU Consciousness</td>
+            <td class="risk-normal">A (Alert)</td>
+            <td class="risk-low">V (Voice)</td>
+            <td class="risk-critical">P / U</td>
+          </tr>
+          <tr>
+            <td><strong>NEWS2 Score</strong></td>
+            <td class="risk-normal">0 — Routine</td>
+            <td class="risk-low">1–4 — Low-Med</td>
+            <td class="risk-critical">≥ 5 — 🚨 Alert sent</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ALERT ACTION TABLE -->
+      <table style="margin-top:8px;">
+        <thead>
+          <tr>
+            <th>NEWS2 Score</th>
+            <th>Risk Level</th>
+            <th>System Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td>
+            <td class="risk-normal">NORMAL</td>
+            <td>Routine monitoring, no alert</td>
+          </tr>
+          <tr>
+            <td>1 – 4</td>
+            <td class="risk-low">LOW-MEDIUM</td>
+            <td>Increase monitoring frequency</td>
+          </tr>
+          <tr>
+            <td>5 – 6</td>
+            <td class="risk-high">HIGH</td>
+            <td>Email + WhatsApp alert dispatched</td>
+          </tr>
+          <tr>
+            <td>≥ 7</td>
+            <td class="risk-critical">CRITICAL</td>
+            <td>Immediate escalation triggered</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- PRESENTED BY -->
+      <div class="presented-by">
+        <h2>Presented By:</h2>
+        <div class="pb-grid">
+          <span class="pb-label">MENTOR</span>        <span>: &nbsp;[Your Mentor's Name]</span>
+          <span class="pb-label">TEAM LEADER</span>   <span>: &nbsp;[Team Leader Name]</span>
+          <span class="pb-label">TEAM MEMBER 1</span> <span>: &nbsp;[Member 1 Name]</span>
+          <span class="pb-label">TEAM MEMBER 2</span> <span>: &nbsp;[Member 2 Name]</span>
+          <span class="pb-label">TEAM MEMBER 3</span> <span>: &nbsp;[Member 3 Name]</span>
+          <span class="pb-label">TEAM MEMBER 4</span> <span>: &nbsp;[Member 4 Name]</span>
+          <span class="pb-label">TEAM MEMBER 5</span> <span>: &nbsp;[Member 5 Name]</span>
+          <span></span><span></span>
+        </div>
+      </div>
+
+    </div><!-- end right col -->
+  </div><!-- end columns -->
+
+</div><!-- end page -->
+</body>
+</html>
